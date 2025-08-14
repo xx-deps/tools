@@ -304,14 +304,16 @@ class DelimiterRun implements Delimiter {
     // If it is a left-flanking delimiter run, see
     // https://spec.commonmark.org/0.30/#left-flanking-delimiter-run.
     final isLeftFlanking = !followedByWhitespace &&
-        (!followedByPunctuation ||
+        (allowIntraWord ||
+            !followedByPunctuation ||
             precededByWhitespace ||
             precededByPunctuation);
 
     // If it is a right-flanking delimiter run, see
     // https://spec.commonmark.org/0.30/#right-flanking-delimiter-run.
     final isRightFlanking = !precededByWhitespace &&
-        (!precededByPunctuation ||
+        (allowIntraWord ||
+            !precededByPunctuation ||
             followedByWhitespace ||
             followedByPunctuation);
 
